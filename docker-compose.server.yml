@@ -1,0 +1,37 @@
+name: server-application-a
+
+services:
+  api-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    deploy: 
+      replicas: 5
+  caddy:
+    image: caddy:latest
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.my-routers.my-router.rule=host(`allhosging.xyx`)'
+      - 'traefik.http.services.my-router.loadbalancer.server.port=80'
+      - 'traefik.http.routers.my-router.entrypoints=websecure'
+      - 'traefik.docker.network=project-a-network'
+    networks:
+      - project-a-network
+      - internal 
+Networks:
+  internal:
+    driver: bridge
+  project-a-network:
+    external: true
+        
+
+      
+    
+
+    
+   
+
+
+
